@@ -1,9 +1,23 @@
 # tmux-center
 
-Center a tmux pane on a wide screen: `prefix + z` puts it in the middle with
-empty margins on both sides, `prefix + z` again puts it back.
+Center a tmux pane on a wide screen: `prefix + z` puts the active pane in the
+middle with blank space on both sides, `prefix + z` again puts everything back.
+It takes the place of the normal zoom on that key.
 
-Works on windows with one pane. With several panes the key zooms as usual.
+It works with one pane or several. While a pane is centered the other panes are
+hidden, and afterwards the split comes back as it was. No extra windows,
+sessions or shells are opened.
+
+While centered:
+
+- the cursor stays in the centered pane;
+- splitting it brings back the normal layout, with the new pane next to it;
+- if its program exits, the centered view goes away with it;
+- in a window narrower than the pane, the pane fills the whole window.
+
+## Requirements
+
+A tmux with floating panes. Tested on `next-3.9`.
 
 ## Install
 
@@ -25,5 +39,3 @@ run-shell '/path/to/tmux-center/tmux-center.tmux'
 | --------------- | ------- | -------------------------------- |
 | `@center-key`   | `z`     | key after the prefix             |
 | `@center-width` | `103`   | width of the pane, in columns    |
-
-Tested on tmux `next-3.9`.
