@@ -224,6 +224,11 @@ auto)
     auto ;;
 fit)
     [ -n "$pane" ] || exit 0
+    # tmux 3.8 cannot shrink a window that has no tiled pane, and reports a
+    # resize on every attempt, so this hook would run forever: tile the
+    # background, it covers the window just the same.
+    [ -n "$(tmux list-panes -t "$win" -f '#{?pane_floating_flag,0,1}' -F x)" ] ||
+        tmux join-pane -d -s "$bg" -t "$bg"
     fit ;;
 focus)
     [ -n "$pane" ] || exit 0
