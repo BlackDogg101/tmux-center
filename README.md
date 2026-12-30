@@ -2,6 +2,8 @@
 
 Center a tmux pane on a wide screen, with blank space on both sides.
 
+![Centering a tmux pane with prefix + z](assets/demo.gif)
+
 ## Install
 
 Requires tmux 3.8 or newer.
