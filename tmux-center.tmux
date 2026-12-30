@@ -3,7 +3,7 @@
 # hooks that center lone panes.
 dir=$(cd "$(dirname "$0")" && pwd)
 key=$(tmux show -gqv @center-key)
-tmux bind "${key:-z}" run-shell "'$dir/scripts/center.sh' toggle '#{window_id}'"
+tmux bind "${key:-Z}" run-shell "'$dir/scripts/center.sh' toggle '#{window_id}'"
 
 default=$(tmux show -gqv @center-default)
 
